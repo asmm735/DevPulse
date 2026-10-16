@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevPulse</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mu:#6b7280;--bd:#e5e7eb;--hi:#dc2626;--md:#d97706;--lo:#16a34a}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#171a21;--tx:#e6e8eb;--mu:#9aa3af;--bd:#2a2f3a}}
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid var(--bd);background:var(--card)}
+h1{font-size:18px;margin:0}select{padding:6px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx)}
+main{padding:20px 24px;max-width:1200px;margin:auto}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px}.kpi b{display:block;font-size:26px;margin-top:4px}
+.kpi span,h2{color:var(--mu);font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px;margin:12px 0}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd);white-space:nowrap}
+.tag{padding:2px 8px;border-radius:99px;font-size:12px;color:#fff}.HIGH{background:var(--hi)}.MEDIUM{background:var(--md)}.LOW{background:var(--lo)}
+tr.click{cursor:pointer}tr.click:hover{background:var(--bg)}
+</style></head><body>
+<header><h1>DevPulse <small style="color:var(--mu);font-weight:400">· GitHub issue intelligence</small></h1>
+<div><select id="repo"><option value="">All repositories</option></select>
+<select id="prio"><option value="">All priorities</option><option>HIGH</option><option>MEDIUM</option><option>LOW</option></select></div></header>
+<main>
+<div class="kpis" id="kpis"></div>
+<div class="grid"><div class="card"><h2>Weekly sentiment trend (avg VADER, last 90 days)</h2><canvas id="c1" height="200"></canvas></div>
+<div class="card"><h2>Top problem areas</h2><canvas id="c2" height="200"></canvas></div></div>
+<div class="card"><h2>Repository health</h2><div class="wrap"><table id="repos"></table></div></div>
+<div class="card" style="margin-top:12px"><h2>Issue priority</h2><div class="wrap"><table id="issues"></table></div></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);let charts={};
+const get=async(u,p={})=>{const qs=new URLSearchParams(Object.entries(p).filter(([,v])=>v));return (await fetch(u+'?'+qs)).json()};
+const tag=l=>`<span class="tag ${l}">${l}</span>`;
+function chart(id,cfg){charts[id]&&charts[id].destroy();charts[id]=new Chart($(id),cfg)}
+async function load(){
+ const repository=$('repo').value,priority=$('prio').value,r={repository};
+ const [s,d,t,iss]=await Promise.all([get('/api/summary',r),get('/api/sentiment/daily',r),get('/api/topics',r),get('/api/issues',{repository,priority,limit:25})]);
+ $('kpis').innerHTML=[['Issues',s.total_issues],['Open',s.open_issues],['Negative feedback',s.negative_pct+'%'],['High priority',s.high_priority],['Avg sentiment',s.avg_sentiment],['Health score',s.health_score+'/100']]
+  .map(([k,v])=>`<div class="card kpi"><span>${k}</span><b>${v??'-'}</b></div>`).join('');
+ chart('c1',{type:'line',data:{labels:d.map(x=>x.date),datasets:[{data:d.map(x=>x.avg_sentiment),borderColor:'#6366f1',tension:.3,pointRadius:1}]},options:{plugins:{legend:{display:false}}}});
+ chart('c2',{type:'bar',data:{labels:t.map(x=>x.topic),datasets:[{data:t.map(x=>x.issue_count),backgroundColor:'#f59e0b'}]},options:{indexAxis:'y',plugins:{legend:{display:false}}}});
+ $('issues').innerHTML='<tr><th>Repo</th><th>#</th><th>Title</th><th>Topic</th><th>Sentiment</th><th>Comments</th><th>Score</th><th>Priority</th></tr>'+
+  iss.map(i=>`<tr><td>${i.repository}</td><td>${i.issue_number}</td><td>${i.title}</td><td>${i.topic}</td><td>${i.avg_sentiment}</td><td>${i.comment_count}</td><td>${i.priority_score}</td><td>${tag(i.priority_level)}</td></tr>`).join('');
+}
+async function init(){
+ const repos=await get('/api/repositories');
+ repos.forEach(r=>$('repo').add(new Option(r.repository,r.repository)));
+ $('repos').innerHTML='<tr><th>Repository</th><th>Issues</th><th>Open</th><th>Negative %</th><th>High priority</th><th>Top topic</th><th>Health</th></tr>'+
+  repos.map(r=>`<tr class="click" onclick="$('repo').value='${r.repository}';load()"><td>${r.repository}</td><td>${r.total_issues}</td><td>${r.open_issues}</td><td>${r.negative_percentage}</td><td>${r.high_priority_issues}</td><td>${r.top_topic}</td><td>${r.health_score}</td></tr>`).join('');
+ $('repo').onchange=$('prio').onchange=load;load();
+}
+init();
+</script></body></html>

@@ -1,0 +1,12 @@
+requests
+python-dotenv
+pandas
+vaderSentiment
+pyarrow
+pyyaml
+pytest
+boto3
+fastapi
+uvicorn
+httpx
+moto[s3]

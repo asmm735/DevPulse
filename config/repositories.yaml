@@ -1,0 +1,12 @@
+# First run only fetches the last `lookback_days` of activity.
+# Later runs are incremental (they resume from the checkpoint).
+lookback_days: 90
+
+repositories:
+  - owner: pandas-dev
+    repo: pandas
+  # Add more once the first one works:
+  - owner: psf
+    repo: requests
+  - owner: pallets
+    repo: flask

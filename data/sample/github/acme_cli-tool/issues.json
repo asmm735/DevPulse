@@ -1,0 +1,540 @@
+[
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000061,
+    "issue_number": 1801,
+    "title": "Rate limit headers are wrong",
+    "body": "The endpoint is failing with a 500 error, this is really bad.",
+    "state": "closed",
+    "author": "dev14",
+    "created_at": "2026-09-07T17:00:00Z",
+    "updated_at": "2026-09-09T10:00:00Z",
+    "closed_at": "2026-09-13T17:00:00Z",
+    "labels": [
+      "bug",
+      "regression"
+    ],
+    "assignees": [],
+    "comments_count": 13,
+    "reaction_count": 25
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000062,
+    "issue_number": 1802,
+    "title": "XSS vulnerability in renderer",
+    "body": "There is a serious security vulnerability, this is dangerous and must be fixed.",
+    "state": "closed",
+    "author": "dev7",
+    "created_at": "2026-09-10T19:00:00Z",
+    "updated_at": "2026-09-12T08:00:00Z",
+    "closed_at": "2026-09-19T19:00:00Z",
+    "labels": [
+      "security"
+    ],
+    "assignees": [],
+    "comments_count": 8,
+    "reaction_count": 28
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000063,
+    "issue_number": 1803,
+    "title": "Secrets exposed in logs",
+    "body": "Secrets are leaked in the logs, terrible.",
+    "state": "closed",
+    "author": "dev6",
+    "created_at": "2026-08-27T18:00:00Z",
+    "updated_at": "2026-08-27T21:00:00Z",
+    "closed_at": "2026-08-29T18:00:00Z",
+    "labels": [
+      "security"
+    ],
+    "assignees": [],
+    "comments_count": 13,
+    "reaction_count": 26
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000064,
+    "issue_number": 1804,
+    "title": "CVE in bundled dependency",
+    "body": "Secrets are leaked in the logs, terrible.",
+    "state": "closed",
+    "author": "dev5",
+    "created_at": "2026-09-14T21:00:00Z",
+    "updated_at": "2026-09-16T09:00:00Z",
+    "closed_at": "2026-09-18T21:00:00Z",
+    "labels": [
+      "security"
+    ],
+    "assignees": [],
+    "comments_count": 3,
+    "reaction_count": 19
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000065,
+    "issue_number": 1805,
+    "title": "pip install fails building wheel",
+    "body": "Wheel build fails on every machine, terrible.",
+    "state": "open",
+    "author": "dev1",
+    "created_at": "2026-09-18T01:00:00Z",
+    "updated_at": "2026-09-18T20:00:00Z",
+    "closed_at": null,
+    "labels": [
+      "bug",
+      "regression"
+    ],
+    "assignees": [],
+    "comments_count": 12,
+    "reaction_count": 18
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000066,
+    "issue_number": 1806,
+    "title": "Typo in the tutorial",
+    "body": "The documentation is confusing and the example does not work.",
+    "state": "open",
+    "author": "dev13",
+    "created_at": "2026-08-30T23:00:00Z",
+    "updated_at": "2026-08-31T04:00:00Z",
+    "closed_at": null,
+    "labels": [
+      "bug"
+    ],
+    "assignees": [],
+    "comments_count": 2,
+    "reaction_count": 31
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000067,
+    "issue_number": 1807,
+    "title": "REST response missing field",
+    "body": "Response schema changed without notice, annoying.",
+    "state": "open",
+    "author": "dev3",
+    "created_at": "2026-09-17T20:00:00Z",
+    "updated_at": "2026-09-18T11:00:00Z",
+    "closed_at": null,
+    "labels": [
+      "bug"
+    ],
+    "assignees": [],
+    "comments_count": 3,
+    "reaction_count": 29
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000068,
+    "issue_number": 1808,
+    "title": "REST response missing field",
+    "body": "Response schema changed without notice, annoying.",
+    "state": "open",
+    "author": "dev6",
+    "created_at": "2026-08-13T00:00:00Z",
+    "updated_at": "2026-08-13T18:00:00Z",
+    "closed_at": null,
+    "labels": [
+      "bug"
+    ],
+    "assignees": [],
+    "comments_count": 2,
+    "reaction_count": 15
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000069,
+    "issue_number": 1809,
+    "title": "pip install fails building wheel",
+    "body": "Wheel build fails on every machine, terrible.",
+    "state": "closed",
+    "author": "dev3",
+    "created_at": "2026-08-21T05:00:00Z",
+    "updated_at": "2026-08-23T17:00:00Z",
+    "closed_at": "2026-08-28T05:00:00Z",
+    "labels": [],
+    "assignees": [],
+    "comments_count": 1,
+    "reaction_count": 32
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000070,
+    "issue_number": 1810,
+    "title": "Cannot install on Windows",
+    "body": "Wheel build fails on every machine, terrible.",
+    "state": "closed",
+    "author": "dev8",
+    "created_at": "2026-09-16T17:00:00Z",
+    "updated_at": "2026-09-19T07:00:00Z",
+    "closed_at": "2026-09-26T17:00:00Z",
+    "labels": [
+      "bug",
+      "regression"
+    ],
+    "assignees": [],
+    "comments_count": 2,
+    "reaction_count": 23
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000071,
+    "issue_number": 1811,
+    "title": "Setup script crashes",
+    "body": "Wheel build fails on every machine, terrible.",
+    "state": "closed",
+    "author": "dev4",
+    "created_at": "2026-09-20T18:00:00Z",
+    "updated_at": "2026-09-23T17:00:00Z",
+    "closed_at": "2026-09-30T18:00:00Z",
+    "labels": [
+      "bug"
+    ],
+    "assignees": [],
+    "comments_count": 13,
+    "reaction_count": 34
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000072,
+    "issue_number": 1812,
+    "title": "Docs for installation are confusing",
+    "body": "Tutorial is outdated and misleading.",
+    "state": "open",
+    "author": "dev12",
+    "created_at": "2026-08-24T07:00:00Z",
+    "updated_at": "2026-08-27T03:00:00Z",
+    "closed_at": null,
+    "labels": [
+      "bug"
+    ],
+    "assignees": [],
+    "comments_count": 6,
+    "reaction_count": 14
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000073,
+    "issue_number": 1813,
+    "title": "pip install fails building wheel",
+    "body": "Install works fine now, thank you!",
+    "state": "closed",
+    "author": "dev8",
+    "created_at": "2026-09-22T17:00:00Z",
+    "updated_at": "2026-09-22T23:00:00Z",
+    "closed_at": "2026-09-26T17:00:00Z",
+    "labels": [
+      "documentation"
+    ],
+    "assignees": [],
+    "comments_count": 1,
+    "reaction_count": 0
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000074,
+    "issue_number": 1814,
+    "title": "pip install fails building wheel",
+    "body": "Install works fine now, thank you!",
+    "state": "closed",
+    "author": "dev3",
+    "created_at": "2026-08-11T18:00:00Z",
+    "updated_at": "2026-08-13T01:00:00Z",
+    "closed_at": "2026-08-20T18:00:00Z",
+    "labels": [
+      "enhancement"
+    ],
+    "assignees": [],
+    "comments_count": 2,
+    "reaction_count": 0
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000075,
+    "issue_number": 1815,
+    "title": "Missing example in README",
+    "body": "Tutorial is outdated and misleading.",
+    "state": "closed",
+    "author": "dev6",
+    "created_at": "2026-08-06T21:00:00Z",
+    "updated_at": "2026-08-08T22:00:00Z",
+    "closed_at": "2026-08-13T21:00:00Z",
+    "labels": [],
+    "assignees": [],
+    "comments_count": 5,
+    "reaction_count": 26
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000076,
+    "issue_number": 1816,
+    "title": "pip install fails building wheel",
+    "body": "Wheel build fails on every machine, terrible.",
+    "state": "open",
+    "author": "dev7",
+    "created_at": "2026-09-14T19:00:00Z",
+    "updated_at": "2026-09-15T02:00:00Z",
+    "closed_at": null,
+    "labels": [
+      "bug"
+    ],
+    "assignees": [],
+    "comments_count": 3,
+    "reaction_count": 2
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000077,
+    "issue_number": 1817,
+    "title": "Typo in the tutorial",
+    "body": "The documentation is confusing and the example does not work.",
+    "state": "open",
+    "author": "dev4",
+    "created_at": "2026-09-22T21:00:00Z",
+    "updated_at": "2026-09-24T00:00:00Z",
+    "closed_at": null,
+    "labels": [],
+    "assignees": [],
+    "comments_count": 11,
+    "reaction_count": 35
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000078,
+    "issue_number": 1818,
+    "title": "Rate limit headers are wrong",
+    "body": "Response schema changed without notice, annoying.",
+    "state": "open",
+    "author": "dev11",
+    "created_at": "2026-08-20T08:00:00Z",
+    "updated_at": "2026-08-21T08:00:00Z",
+    "closed_at": null,
+    "labels": [
+      "bug"
+    ],
+    "assignees": [],
+    "comments_count": 7,
+    "reaction_count": 3
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000079,
+    "issue_number": 1819,
+    "title": "Cannot install on Windows",
+    "body": "Wheel build fails on every machine, terrible.",
+    "state": "open",
+    "author": "dev4",
+    "created_at": "2026-09-18T09:00:00Z",
+    "updated_at": "2026-09-19T05:00:00Z",
+    "closed_at": null,
+    "labels": [
+      "bug"
+    ],
+    "assignees": [],
+    "comments_count": 8,
+    "reaction_count": 33
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000080,
+    "issue_number": 1820,
+    "title": "pip install fails building wheel",
+    "body": "Installation is broken and the error message is confusing, very annoying.",
+    "state": "open",
+    "author": "dev1",
+    "created_at": "2026-08-13T06:00:00Z",
+    "updated_at": "2026-08-15T19:00:00Z",
+    "closed_at": null,
+    "labels": [
+      "bug"
+    ],
+    "assignees": [],
+    "comments_count": 11,
+    "reaction_count": 4
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000081,
+    "issue_number": 1821,
+    "title": "Secrets exposed in logs",
+    "body": "Secrets are leaked in the logs, terrible.",
+    "state": "closed",
+    "author": "dev3",
+    "created_at": "2026-08-17T21:00:00Z",
+    "updated_at": "2026-08-19T22:00:00Z",
+    "closed_at": "2026-08-27T21:00:00Z",
+    "labels": [
+      "security"
+    ],
+    "assignees": [],
+    "comments_count": 8,
+    "reaction_count": 24
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000082,
+    "issue_number": 1822,
+    "title": "XSS vulnerability in renderer",
+    "body": "There is a serious security vulnerability, this is dangerous and must be fixed.",
+    "state": "closed",
+    "author": "dev10",
+    "created_at": "2026-08-28T23:00:00Z",
+    "updated_at": "2026-08-31T23:00:00Z",
+    "closed_at": "2026-09-06T23:00:00Z",
+    "labels": [
+      "security"
+    ],
+    "assignees": [],
+    "comments_count": 1,
+    "reaction_count": 10
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000083,
+    "issue_number": 1823,
+    "title": "XSS vulnerability in renderer",
+    "body": "There is a serious security vulnerability, this is dangerous and must be fixed.",
+    "state": "closed",
+    "author": "dev6",
+    "created_at": "2026-09-16T23:00:00Z",
+    "updated_at": "2026-09-19T13:00:00Z",
+    "closed_at": "2026-09-21T23:00:00Z",
+    "labels": [
+      "security"
+    ],
+    "assignees": [],
+    "comments_count": 4,
+    "reaction_count": 15
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000084,
+    "issue_number": 1824,
+    "title": "REST response missing field",
+    "body": "The endpoint is failing with a 500 error, this is really bad.",
+    "state": "open",
+    "author": "dev6",
+    "created_at": "2026-09-15T02:00:00Z",
+    "updated_at": "2026-09-16T04:00:00Z",
+    "closed_at": null,
+    "labels": [
+      "bug",
+      "regression"
+    ],
+    "assignees": [],
+    "comments_count": 11,
+    "reaction_count": 11
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000085,
+    "issue_number": 1825,
+    "title": "Setup script crashes",
+    "body": "Wheel build fails on every machine, terrible.",
+    "state": "open",
+    "author": "dev1",
+    "created_at": "2026-09-12T00:00:00Z",
+    "updated_at": "2026-09-14T06:00:00Z",
+    "closed_at": null,
+    "labels": [],
+    "assignees": [],
+    "comments_count": 14,
+    "reaction_count": 23
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000086,
+    "issue_number": 1826,
+    "title": "Setup script crashes",
+    "body": "Installation is broken and the error message is confusing, very annoying.",
+    "state": "open",
+    "author": "dev4",
+    "created_at": "2026-09-17T02:00:00Z",
+    "updated_at": "2026-09-18T00:00:00Z",
+    "closed_at": null,
+    "labels": [
+      "bug"
+    ],
+    "assignees": [],
+    "comments_count": 10,
+    "reaction_count": 33
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000087,
+    "issue_number": 1827,
+    "title": "Rate limit headers are wrong",
+    "body": "The endpoint is failing with a 500 error, this is really bad.",
+    "state": "open",
+    "author": "dev12",
+    "created_at": "2026-09-16T01:00:00Z",
+    "updated_at": "2026-09-17T00:00:00Z",
+    "closed_at": null,
+    "labels": [
+      "bug",
+      "regression"
+    ],
+    "assignees": [],
+    "comments_count": 9,
+    "reaction_count": 19
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000088,
+    "issue_number": 1828,
+    "title": "REST response missing field",
+    "body": "Response schema changed without notice, annoying.",
+    "state": "closed",
+    "author": "dev3",
+    "created_at": "2026-09-23T21:00:00Z",
+    "updated_at": "2026-09-26T06:00:00Z",
+    "closed_at": "2026-09-25T21:00:00Z",
+    "labels": [
+      "bug",
+      "regression"
+    ],
+    "assignees": [],
+    "comments_count": 13,
+    "reaction_count": 1
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000089,
+    "issue_number": 1829,
+    "title": "Docs for installation are confusing",
+    "body": "The documentation is confusing and the example does not work.",
+    "state": "closed",
+    "author": "dev6",
+    "created_at": "2026-09-25T18:00:00Z",
+    "updated_at": "2026-09-28T15:00:00Z",
+    "closed_at": "2026-09-30T18:00:00Z",
+    "labels": [
+      "bug"
+    ],
+    "assignees": [],
+    "comments_count": 4,
+    "reaction_count": 18
+  },
+  {
+    "repository": "acme/cli-tool",
+    "issue_id": 5000090,
+    "issue_number": 1830,
+    "title": "Secrets exposed in logs",
+    "body": "Secrets are leaked in the logs, terrible.",
+    "state": "open",
+    "author": "dev8",
+    "created_at": "2026-08-22T08:00:00Z",
+    "updated_at": "2026-08-24T14:00:00Z",
+    "closed_at": null,
+    "labels": [
+      "security"
+    ],
+    "assignees": [],
+    "comments_count": 4,
+    "reaction_count": 4
+  }
+]
