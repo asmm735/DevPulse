@@ -1,4 +1,4 @@
-CREATE DATABASE IF NOT EXISTS devpulse;
+﻿CREATE DATABASE IF NOT EXISTS devpulse;
 
 CREATE EXTERNAL TABLE IF NOT EXISTS devpulse.github_sentiment (
   `repository` string,
@@ -18,13 +18,13 @@ CREATE EXTERNAL TABLE IF NOT EXISTS devpulse.github_sentiment (
 )
 PARTITIONED BY (year string, month string, day string)
 STORED AS PARQUET
-LOCATION 's3://YOUR_BUCKET/processed/github_sentiment/'
+LOCATION 's3://devpulse-asmita-2026/processed/github_sentiment/'
 TBLPROPERTIES (
   'projection.enabled'='true',
   'projection.year.type'='integer', 'projection.year.range'='2024,2035',
   'projection.month.type'='integer', 'projection.month.range'='1,12', 'projection.month.digits'='2',
   'projection.day.type'='integer', 'projection.day.range'='1,31', 'projection.day.digits'='2',
-  'storage.location.template'='s3://YOUR_BUCKET/processed/github_sentiment/year=${year}/month=${month}/day=${day}/'
+  'storage.location.template'='s3://devpulse-asmita-2026/processed/github_sentiment/year=${year}/month=${month}/day=${day}/'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS devpulse.issue_intelligence (
@@ -47,13 +47,13 @@ CREATE EXTERNAL TABLE IF NOT EXISTS devpulse.issue_intelligence (
 )
 PARTITIONED BY (year string, month string, day string)
 STORED AS PARQUET
-LOCATION 's3://YOUR_BUCKET/processed/issue_intelligence/'
+LOCATION 's3://devpulse-asmita-2026/processed/issue_intelligence/'
 TBLPROPERTIES (
   'projection.enabled'='true',
   'projection.year.type'='integer', 'projection.year.range'='2024,2035',
   'projection.month.type'='integer', 'projection.month.range'='1,12', 'projection.month.digits'='2',
   'projection.day.type'='integer', 'projection.day.range'='1,31', 'projection.day.digits'='2',
-  'storage.location.template'='s3://YOUR_BUCKET/processed/issue_intelligence/year=${year}/month=${month}/day=${day}/'
+  'storage.location.template'='s3://devpulse-asmita-2026/processed/issue_intelligence/year=${year}/month=${month}/day=${day}/'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS devpulse.repository_health (
@@ -74,13 +74,13 @@ CREATE EXTERNAL TABLE IF NOT EXISTS devpulse.repository_health (
 )
 PARTITIONED BY (year string, month string, day string)
 STORED AS PARQUET
-LOCATION 's3://YOUR_BUCKET/processed/repository_health/'
+LOCATION 's3://devpulse-asmita-2026/processed/repository_health/'
 TBLPROPERTIES (
   'projection.enabled'='true',
   'projection.year.type'='integer', 'projection.year.range'='2024,2035',
   'projection.month.type'='integer', 'projection.month.range'='1,12', 'projection.month.digits'='2',
   'projection.day.type'='integer', 'projection.day.range'='1,31', 'projection.day.digits'='2',
-  'storage.location.template'='s3://YOUR_BUCKET/processed/repository_health/year=${year}/month=${month}/day=${day}/'
+  'storage.location.template'='s3://devpulse-asmita-2026/processed/repository_health/year=${year}/month=${month}/day=${day}/'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS devpulse.daily_sentiment (
@@ -92,13 +92,13 @@ CREATE EXTERNAL TABLE IF NOT EXISTS devpulse.daily_sentiment (
 )
 PARTITIONED BY (year string, month string, day string)
 STORED AS PARQUET
-LOCATION 's3://YOUR_BUCKET/processed/daily_sentiment/'
+LOCATION 's3://devpulse-asmita-2026/processed/daily_sentiment/'
 TBLPROPERTIES (
   'projection.enabled'='true',
   'projection.year.type'='integer', 'projection.year.range'='2024,2035',
   'projection.month.type'='integer', 'projection.month.range'='1,12', 'projection.month.digits'='2',
   'projection.day.type'='integer', 'projection.day.range'='1,31', 'projection.day.digits'='2',
-  'storage.location.template'='s3://YOUR_BUCKET/processed/daily_sentiment/year=${year}/month=${month}/day=${day}/'
+  'storage.location.template'='s3://devpulse-asmita-2026/processed/daily_sentiment/year=${year}/month=${month}/day=${day}/'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS devpulse.topic_trends (
@@ -110,11 +110,12 @@ CREATE EXTERNAL TABLE IF NOT EXISTS devpulse.topic_trends (
 )
 PARTITIONED BY (year string, month string, day string)
 STORED AS PARQUET
-LOCATION 's3://YOUR_BUCKET/processed/topic_trends/'
+LOCATION 's3://devpulse-asmita-2026/processed/topic_trends/'
 TBLPROPERTIES (
   'projection.enabled'='true',
   'projection.year.type'='integer', 'projection.year.range'='2024,2035',
   'projection.month.type'='integer', 'projection.month.range'='1,12', 'projection.month.digits'='2',
   'projection.day.type'='integer', 'projection.day.range'='1,31', 'projection.day.digits'='2',
-  'storage.location.template'='s3://YOUR_BUCKET/processed/topic_trends/year=${year}/month=${month}/day=${day}/'
+  'storage.location.template'='s3://devpulse-asmita-2026/processed/topic_trends/year=${year}/month=${month}/day=${day}/'
 );
+
