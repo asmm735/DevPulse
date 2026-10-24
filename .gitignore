@@ -1,16 +1,42 @@
-# Secrets
+# --- Secrets (never commit) ---
 .env
 .env.*
+!.env.example
+*.pem
+*.key
+.aws/
+credentials
+aws_credentials*
 
-# Python
-.venv/
+# --- Python ---
 venv/
+.venv/
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
 
-# Data and checkpoints
-data/raw/
+# --- DevPulse generated data ---
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.db
 state/
-
-# Generated files
+logs/
 *.log
+# data/sample/ is kept on purpose (offline demo + tests)
+
+# --- Power BI local caches (the .pbix itself is kept) ---
+.pbi/
+*.pbix.tmp
+*.pbit.tmp
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
