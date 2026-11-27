@@ -1,4 +1,4 @@
-﻿CREATE DATABASE IF NOT EXISTS devpulse;
+CREATE DATABASE IF NOT EXISTS devpulse;
 
 CREATE EXTERNAL TABLE IF NOT EXISTS devpulse.github_sentiment (
   `repository` string,
@@ -43,7 +43,9 @@ CREATE EXTERNAL TABLE IF NOT EXISTS devpulse.issue_intelligence (
   `reaction_count` bigint,
   `issue_age_days` bigint,
   `priority_score` double,
-  `priority_level` string
+  `priority_level` string,
+  `repo_percentile` double,
+  `attention_tier` string
 )
 PARTITIONED BY (year string, month string, day string)
 STORED AS PARQUET
@@ -119,3 +121,46 @@ TBLPROPERTIES (
   'storage.location.template'='s3://devpulse-asmita-2026/processed/topic_trends/year=${year}/month=${month}/day=${day}/'
 );
 
+CREATE EXTERNAL TABLE IF NOT EXISTS devpulse.alerts (
+  `alert_date` string,
+  `repository` string,
+  `alert_type` string,
+  `severity` string,
+  `message` string,
+  `metric_value` double
+)
+PARTITIONED BY (year string, month string, day string)
+STORED AS PARQUET
+LOCATION 's3://devpulse-asmita-2026/processed/alerts/'
+TBLPROPERTIES (
+  'projection.enabled'='true',
+  'projection.year.type'='integer', 'projection.year.range'='2024,2035',
+  'projection.month.type'='integer', 'projection.month.range'='1,12', 'projection.month.digits'='2',
+  'projection.day.type'='integer', 'projection.day.range'='1,31', 'projection.day.digits'='2',
+  'storage.location.template'='s3://devpulse-asmita-2026/processed/alerts/year=${year}/month=${month}/day=${day}/'
+);
+
+CREATE EXTERNAL TABLE IF NOT EXISTS devpulse.release_impact (
+  `repository` string,
+  `tag_name` string,
+  `published_at` string,
+  `records_before` bigint,
+  `records_after` bigint,
+  `avg_sentiment_before` double,
+  `avg_sentiment_after` double,
+  `sentiment_change` double,
+  `negative_pct_before` double,
+  `negative_pct_after` double,
+  `negative_change_pts` double,
+  `verdict` string
+)
+PARTITIONED BY (year string, month string, day string)
+STORED AS PARQUET
+LOCATION 's3://devpulse-asmita-2026/processed/release_impact/'
+TBLPROPERTIES (
+  'projection.enabled'='true',
+  'projection.year.type'='integer', 'projection.year.range'='2024,2035',
+  'projection.month.type'='integer', 'projection.month.range'='1,12', 'projection.month.digits'='2',
+  'projection.day.type'='integer', 'projection.day.range'='1,31', 'projection.day.digits'='2',
+  'storage.location.template'='s3://devpulse-asmita-2026/processed/release_impact/year=${year}/month=${month}/day=${day}/'
+);

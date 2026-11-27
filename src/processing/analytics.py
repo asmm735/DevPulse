@@ -31,16 +31,23 @@ RELEASE_COLUMNS = ["repository", "tag_name", "published_at", "records_before", "
                    "negative_pct_before", "negative_pct_after", "negative_change_pts", "verdict"]
 
 
-def release_impact(sentiment_df, releases, window_days=7, min_records=5):
-    """Compare feedback in the N days before vs after each release (only releases with both windows covered)."""
+def release_impact(sentiment_df, releases, window_days=7, min_records=10):
+    """Compare feedback in the N days before vs after each release.
+
+    Only releases whose before/after windows are fully covered are scored. Comments are only collected from the
+    first-run lookback onward, so anything older rests on the few old issues that happened to be active recently
+    (survivorship bias). Coverage therefore starts at the earliest collected comment."""
     if sentiment_df.empty or not releases:
         return pd.DataFrame(columns=RELEASE_COLUMNS)
     s = sentiment_df.copy()
     s["ts"] = pd.to_datetime(s["created_at"], utc=True)
     newest, w, rows = s["ts"].max(), pd.Timedelta(days=window_days), []
+    coverage_start = s.loc[s["source"] == "comment", "ts"].min() if "source" in s.columns else pd.NaT
     for r in releases:
         pub = pd.to_datetime(r.get("published_at"), utc=True, errors="coerce")
         if pd.isna(pub) or pub + w > newest:
+            continue
+        if pd.notna(coverage_start) and pub - w < coverage_start:
             continue
         g = s[s["repository"] == r["repository"]]
         before, after = g[(g["ts"] >= pub - w) & (g["ts"] < pub)], g[(g["ts"] >= pub) & (g["ts"] < pub + w)]

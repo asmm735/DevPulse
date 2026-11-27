@@ -86,3 +86,12 @@ def test_attention_tier_is_per_repository():
     intel = build_issue_intelligence(issues, sent)
     for _, g in intel.groupby("repository"):
         assert (g["attention_tier"] == "Top 5% in repo").sum() >= 1
+
+
+def test_release_impact_ignores_releases_before_comment_coverage():
+    rows = _records("o/r", "2026-09-01", 7, "POSITIVE", 2) + _records("o/r", "2026-09-08", 8, "NEGATIVE", 2)
+    for r in rows:
+        r["source"] = "comment" if r["created_at"] >= "2026-09-05" else "issue"  # old data = issues only
+    rels = [{"repository": "o/r", "tag_name": "old", "published_at": "2026-09-08T00:00:00Z"}]
+    # 'old' needs data from 2026-09-01, but comment coverage starts 2026-09-05 -> not scored
+    assert release_impact(pd.DataFrame(rows), rels).empty

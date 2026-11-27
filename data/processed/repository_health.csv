@@ -1,4 +1,4 @@
 repository,date,total_issues,open_issues,closed_issues,avg_sentiment,negative_percentage,high_priority_issues,top_topic,sentiment_score,resolution_score,priority_score,feedback_score,health_score
-acme/cli-tool,2026-11-27,30,15,15,-0.1635,54.7,3,Installation,42,50,90,45,57
-acme/dataflow,2026-11-27,30,12,18,-0.123,54.3,0,Installation,44,60,100,46,62
-acme/webapp,2026-11-27,30,19,11,-0.1496,59.4,1,Authentication,43,37,97,41,54
+pallets/flask,2026-11-27,48,1,47,0.0069,40.0,0,Testing,50,98,100,60,77
+pandas-dev/pandas,2026-11-27,2379,738,1641,0.1772,22.6,13,Documentation,59,69,99,77,75
+psf/requests,2026-11-27,74,38,36,0.2714,24.5,0,Testing,64,49,100,75,71
