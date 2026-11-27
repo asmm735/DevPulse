@@ -126,7 +126,12 @@ def build_issue_intelligence(issues, sentiment_df, now=None):
             "comment_count": i.get("comments_count", 0), "reaction_count": i.get("reaction_count", 0),
             "issue_age_days": age_days, "priority_score": score, "priority_level": level,
         })
-    return pd.DataFrame(rows)
+    df = pd.DataFrame(rows)
+    if not df.empty:
+        df["repo_percentile"] = df.groupby("repository")["priority_score"].rank(pct=True).round(3)
+        df["attention_tier"] = df["repo_percentile"].apply(
+            lambda x: "Top 5% in repo" if x >= 0.95 else "Top 10% in repo" if x >= 0.90 else "Normal")
+    return df
 
 
 def build_repository_health(intel, sentiment_df, today=None):

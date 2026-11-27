@@ -21,5 +21,13 @@ CREATE OR REPLACE VIEW devpulse.v_topic_trends AS
 SELECT * FROM devpulse.topic_trends
 WHERE concat(year, month, day) = (SELECT max(concat(year, month, day)) FROM devpulse.topic_trends);
 
+CREATE OR REPLACE VIEW devpulse.v_alerts AS
+SELECT * FROM devpulse.alerts
+WHERE concat(year, month, day) = (SELECT max(concat(year, month, day)) FROM devpulse.alerts);
+
+CREATE OR REPLACE VIEW devpulse.v_release_impact AS
+SELECT * FROM devpulse.release_impact
+WHERE concat(year, month, day) = (SELECT max(concat(year, month, day)) FROM devpulse.release_impact);
+
 -- Sanity check: should return one row per table-day you uploaded
 SELECT year, month, day, COUNT(*) AS rows_loaded FROM devpulse.issue_intelligence GROUP BY 1,2,3 ORDER BY 1,2,3;

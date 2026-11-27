@@ -14,6 +14,8 @@ def write_db(tables, db_path):
             for c in out.columns:
                 if str(out[c].dtype) == "Int64":
                     out[c] = out[c].astype("float64")
+                elif str(out[c].dtype) == "string":
+                    out[c] = out[c].astype(object).where(out[c].notna(), None)
                 elif out[c].dtype == object:
                     out[c] = out[c].astype(str).where(out[c].notna(), None)
             out.to_sql(name, con, if_exists="replace", index=False)

@@ -1,4 +1,4 @@
 repository,date,total_issues,open_issues,closed_issues,avg_sentiment,negative_percentage,high_priority_issues,top_topic,sentiment_score,resolution_score,priority_score,feedback_score,health_score
-pallets/flask,2026-10-16,32,1,31,-0.0141,40.0,0,Documentation,49,97,100,60,76
-pandas-dev/pandas,2026-10-16,1940,858,1082,0.1832,23.5,21,Documentation,59,56,99,76,72
-psf/requests,2026-10-16,53,20,33,0.1747,30.9,0,API,59,62,100,69,72
+pallets/flask,2026-11-27,48,1,47,0.0069,40.0,0,Testing,50,98,100,60,77
+pandas-dev/pandas,2026-11-27,2379,738,1641,0.1771,22.6,13,Documentation,59,69,99,77,75
+psf/requests,2026-11-27,74,38,36,0.2714,24.5,0,Testing,64,49,100,75,71

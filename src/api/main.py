@@ -82,6 +82,16 @@ def create_app(db_path=DB_PATH):
         return q(f"""SELECT topic, week, SUM(issue_count) issue_count FROM topic_trends{w}
                      GROUP BY topic, week ORDER BY week""", p)
 
+    @app.get("/api/alerts")
+    def alerts(repository: str | None = None):
+        w, p = where(repository)
+        return q(f"SELECT * FROM alerts{w} ORDER BY severity, repository", p)
+
+    @app.get("/api/releases")
+    def releases(repository: str | None = None):
+        w, p = where(repository)
+        return q(f"SELECT * FROM release_impact{w} ORDER BY published_at DESC", p)
+
     return app
 
 

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -19,8 +20,10 @@ from dotenv import load_dotenv
 from src import config
 from src.ingestion.comment_collector import collect_comments
 from src.ingestion.issue_collector import collect_issues
+from src.ingestion.release_collector import collect_releases
 from src.db.database import write_db
-from src.processing.analytics import daily_sentiment, topic_trends
+from src.processing.alerts import detect_alerts, send_webhook
+from src.processing.analytics import daily_sentiment, release_impact, topic_trends
 from src.processing.transform import (build_issue_intelligence, build_repository_health,
                                       build_sentiment_table)
 from src.storage.local_store import checkpoint_path, load_json, save_json, upsert
@@ -30,12 +33,12 @@ log = logging.getLogger("devpulse")
 
 
 def setup_logging():
-    config.LOG_DIR.mkdir(exist_ok=True)
     fmt = "%(asctime)s %(levelname)s %(name)s: %(message)s"
-    logging.basicConfig(level=logging.INFO, format=fmt, handlers=[
-        logging.StreamHandler(sys.stdout),
-        logging.FileHandler(config.LOG_DIR / "devpulse.log", encoding="utf-8"),
-    ])
+    handlers = [logging.StreamHandler(sys.stdout)]
+    if not os.getenv("AWS_LAMBDA_FUNCTION_NAME"):  # Lambda ships stdout to CloudWatch; its disk is read-only except /tmp
+        config.LOG_DIR.mkdir(parents=True, exist_ok=True)
+        handlers.append(logging.FileHandler(config.LOG_DIR / "devpulse.log", encoding="utf-8"))
+    logging.basicConfig(level=logging.INFO, format=fmt, handlers=handlers, force=True)
 
 
 def ingest_repo(client, owner, repo, raw_root, ckpt_dir, lookback_days=90, full=False, max_issues=None):
@@ -57,6 +60,12 @@ def ingest_repo(client, owner, repo, raw_root, ckpt_dir, lookback_days=90, full=
 
     all_issues, n_new_i, n_upd_i = upsert(load_json(repo_dir / "issues.json", []), issues, "issue_id")
     all_comments, n_new_c, n_upd_c = upsert(load_json(repo_dir / "comments.json", []), comments, "comment_id")
+    try:
+        releases = collect_releases(client, owner, repo)
+        all_rel, _, _ = upsert(load_json(repo_dir / "releases.json", []), releases, "release_id")
+        save_json(repo_dir / "releases.json", all_rel)
+    except Exception as exc:  # releases are optional; never fail the run for them
+        log.warning("%s: could not fetch releases (%s)", repository, exc)
     save_json(repo_dir / "issues.json", all_issues)
     save_json(repo_dir / "comments.json", all_comments)
 
@@ -77,6 +86,13 @@ def load_raw(raw_root):
         issues += load_json(repo_dir / "issues.json", [])
         comments += load_json(repo_dir / "comments.json", [])
     return issues, comments
+
+
+def load_releases(raw_root):
+    out = []
+    for repo_dir in sorted(Path(raw_root).glob("*")):
+        out += load_json(repo_dir / "releases.json", [])
+    return out
 
 
 def save_table(df, out_dir, name):
@@ -100,7 +116,11 @@ def process(raw_root, out_dir):
         "repository_health": health,
         "daily_sentiment": daily_sentiment(sentiment),
         "topic_trends": topic_trends(intel),
+        "alerts": detect_alerts(sentiment, intel),
+        "release_impact": release_impact(sentiment, load_releases(raw_root)),
     }
+    for a in tables["alerts"].itertuples():
+        log.warning("ALERT [%s] %s %s: %s", a.severity, a.repository, a.alert_type, a.message)
     for name, df in tables.items():
         save_table(df, out_dir, name)
     write_db(tables, Path(out_dir) / "devpulse.db")
@@ -117,6 +137,9 @@ def print_summary(tables):
     top = intel.sort_values("priority_score", ascending=False).head(10)
     print(top[["repository", "issue_number", "topic", "avg_sentiment", "comment_count",
                "priority_score", "priority_level"]].to_string(index=False))
+    alerts = tables["alerts"]
+    print("\n=== Alerts ===")
+    print("\n".join(f"[{a.severity}] {a.repository}: {a.message}" for a in alerts.itertuples()) or "none")
     print("\n=== Issues by topic ===")
     print(intel.groupby("topic").agg(issues=("issue_id", "count"), avg_sentiment=("avg_sentiment", "mean"))
           .round(3).sort_values("issues", ascending=False).to_string())
@@ -146,9 +169,8 @@ def main(argv=None):
                         cfg.get("lookback_days", 90), args.full, args.max_issues)
 
     tables = process(raw_root, Path(args.output))
+    send_webhook(os.getenv("ALERT_WEBHOOK_URL"), tables["alerts"])
     if args.upload_s3:
-        import os
-
         from src.storage.s3_manager import S3Manager
 
         bucket = os.getenv("S3_BUCKET")

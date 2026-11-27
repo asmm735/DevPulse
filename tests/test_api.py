@@ -25,7 +25,7 @@ def test_filters(client):
 
 
 def test_other_endpoints(client):
-    for path in ["/api/repositories", "/api/topics", "/api/sentiment/daily", "/api/trends/topics", "/api/health"]:
+    for path in ["/api/repositories", "/api/topics", "/api/sentiment/daily", "/api/trends/topics", "/api/health", "/api/alerts", "/api/releases"]:
         assert client.get(path).status_code == 200
 
 

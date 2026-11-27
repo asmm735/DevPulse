@@ -21,9 +21,11 @@ tr.click{cursor:pointer}tr.click:hover{background:var(--bg)}
 <select id="prio"><option value="">All priorities</option><option>HIGH</option><option>MEDIUM</option><option>LOW</option></select></div></header>
 <main>
 <div class="kpis" id="kpis"></div>
+<div class="card" style="margin-top:12px"><h2>Alerts</h2><div id="alerts" style="line-height:1.9"></div></div>
 <div class="grid"><div class="card"><h2>Weekly sentiment trend (avg VADER, last 90 days)</h2><canvas id="c1" height="200"></canvas></div>
 <div class="card"><h2>Top problem areas</h2><canvas id="c2" height="200"></canvas></div></div>
 <div class="card"><h2>Repository health</h2><div class="wrap"><table id="repos"></table></div></div>
+<div class="card" style="margin-top:12px"><h2>Release impact (7 days before vs after)</h2><div class="wrap"><table id="rel"></table></div></div>
 <div class="card" style="margin-top:12px"><h2>Issue priority</h2><div class="wrap"><table id="issues"></table></div></div>
 </main>
 <script>
@@ -33,13 +35,16 @@ const tag=l=>`<span class="tag ${l}">${l}</span>`;
 function chart(id,cfg){charts[id]&&charts[id].destroy();charts[id]=new Chart($(id),cfg)}
 async function load(){
  const repository=$('repo').value,priority=$('prio').value,r={repository};
+ const [al,rl]=await Promise.all([get('/api/alerts',r),get('/api/releases',r)]);
  const [s,d,t,iss]=await Promise.all([get('/api/summary',r),get('/api/sentiment/daily',r),get('/api/topics',r),get('/api/issues',{repository,priority,limit:25})]);
  $('kpis').innerHTML=[['Issues',s.total_issues],['Open',s.open_issues],['Negative feedback',s.negative_pct+'%'],['High priority',s.high_priority],['Avg sentiment',s.avg_sentiment],['Health score',s.health_score+'/100']]
   .map(([k,v])=>`<div class="card kpi"><span>${k}</span><b>${v??'-'}</b></div>`).join('');
  chart('c1',{type:'line',data:{labels:d.map(x=>x.date),datasets:[{data:d.map(x=>x.avg_sentiment),borderColor:'#6366f1',tension:.3,pointRadius:1}]},options:{plugins:{legend:{display:false}}}});
  chart('c2',{type:'bar',data:{labels:t.map(x=>x.topic),datasets:[{data:t.map(x=>x.issue_count),backgroundColor:'#f59e0b'}]},options:{indexAxis:'y',plugins:{legend:{display:false}}}});
- $('issues').innerHTML='<tr><th>Repo</th><th>#</th><th>Title</th><th>Topic</th><th>Sentiment</th><th>Comments</th><th>Score</th><th>Priority</th></tr>'+
-  iss.map(i=>`<tr><td>${i.repository}</td><td>${i.issue_number}</td><td>${i.title}</td><td>${i.topic}</td><td>${i.avg_sentiment}</td><td>${i.comment_count}</td><td>${i.priority_score}</td><td>${tag(i.priority_level)}</td></tr>`).join('');
+ $('alerts').innerHTML=al.length?al.map(a=>`${tag(a.severity==='HIGH'?'HIGH':'MEDIUM')} <b>${a.repository}</b> ${a.message}`).join('<br>'):'<span style="color:var(--mu)">No active alerts</span>';
+ $('rel').innerHTML='<tr><th>Repository</th><th>Release</th><th>Published</th><th>Sentiment before</th><th>after</th><th>Change</th><th>Negative % change</th><th>Verdict</th></tr>'+(rl.map(x=>`<tr><td>${x.repository}</td><td>${x.tag_name}</td><td>${(x.published_at||'').slice(0,10)}</td><td>${x.avg_sentiment_before}</td><td>${x.avg_sentiment_after}</td><td>${x.sentiment_change}</td><td>${x.negative_change_pts} pts</td><td>${x.verdict}</td></tr>`).join('')||'<tr><td colspan=8 style="color:var(--mu)">No releases with enough data yet</td></tr>');
+ $('issues').innerHTML='<tr><th>Repo</th><th>#</th><th>Title</th><th>Topic</th><th>Sentiment</th><th>Comments</th><th>Score</th><th>Priority</th><th>In repo</th></tr>'+
+  iss.map(i=>`<tr><td>${i.repository}</td><td>${i.issue_number}</td><td>${i.title}</td><td>${i.topic}</td><td>${i.avg_sentiment}</td><td>${i.comment_count}</td><td>${i.priority_score}</td><td>${tag(i.priority_level)}</td><td>${i.attention_tier||''}</td></tr>`).join('');
 }
 async function init(){
  const repos=await get('/api/repositories');

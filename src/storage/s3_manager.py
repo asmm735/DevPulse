@@ -12,7 +12,8 @@ from pathlib import Path
 import boto3
 
 log = logging.getLogger(__name__)
-TABLES = ["github_sentiment", "issue_intelligence", "repository_health", "daily_sentiment", "topic_trends"]
+TABLES = ["github_sentiment", "issue_intelligence", "repository_health", "daily_sentiment", "topic_trends",
+          "alerts", "release_impact"]
 
 
 def partition(run_date: date) -> str:
@@ -32,7 +33,7 @@ class S3Manager:
     def upload_raw(self, raw_root, run_date):
         keys = []
         for repo_dir in sorted(Path(raw_root).glob("*")):
-            for name in ("issues.json", "comments.json"):
+            for name in ("issues.json", "comments.json", "releases.json"):
                 f = repo_dir / name
                 if f.exists():
                     keys.append(self.upload_file(f, f"raw/github/{repo_dir.name}/{partition(run_date)}/{name}"))

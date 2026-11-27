@@ -7,7 +7,7 @@ from src.processing.transform import build_sentiment_table
 
 def test_sample_pipeline_end_to_end(tmp_path):
     tables = main(["--sample", "--output", str(tmp_path)])
-    for name in ["github_sentiment", "issue_intelligence", "repository_health", "daily_sentiment", "topic_trends"]:
+    for name in ["github_sentiment", "issue_intelligence", "repository_health", "daily_sentiment", "topic_trends", "alerts", "release_impact"]:
         assert (tmp_path / f"{name}.csv").exists() and (tmp_path / f"{name}.parquet").exists()
     intel = tables["issue_intelligence"]
     assert set(intel["priority_level"]) <= {"LOW", "MEDIUM", "HIGH"}
